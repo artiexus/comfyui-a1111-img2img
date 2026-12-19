@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# Local-only: install audit, comparison renders, and the regression-test workflow
+node_pack_audit.txt
+comparisons/
+*(test*).json
+
+# Output of run_build.py
+*_workflow.json
+*_api.json
+test_canvas.png

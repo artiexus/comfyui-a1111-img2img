@@ -1,0 +1,10044 @@
+{
+ "id": "75db97f7-4828-4c4b-8eaf-cea4fc35ef4f",
+ "revision": 0,
+ "last_node_id": 79,
+ "last_link_id": 107,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Checkpoint Loader with Name (Image Saver)",
+   "pos": [
+    24,
+    386
+   ],
+   "size": [
+    400,
+    118
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "ckpt_name",
+     "locked": null,
+     "name": "ckpt_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      1
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CLIP",
+     "locked": null,
+     "name": "CLIP",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      2
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "VAE",
+     "locked": null,
+     "name": "VAE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model_name",
+     "locked": null,
+     "name": "model_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      99
+     ]
+    }
+   ],
+   "title": "Stable Diffusion checkpoint",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "Checkpoint Loader with Name (Image Saver)"
+   },
+   "widgets_values": [
+    "picxReal_10.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "picxReal_10.safetensors"
+   }
+  },
+  {
+   "id": 2,
+   "type": "VAELoader",
+   "pos": [
+    24,
+    558
+   ],
+   "size": [
+    400,
+    58
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae_name",
+     "locked": null,
+     "name": "vae_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "VAE",
+     "locked": null,
+     "name": "VAE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      21,
+      93
+     ]
+    }
+   ],
+   "title": "SD VAE",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "vae-ft-mse-840000-ema-pruned.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "vae-ft-mse-840000-ema-pruned.safetensors"
+   }
+  },
+  {
+   "id": 3,
+   "type": "CLIPSetLastLayer",
+   "pos": [
+    24,
+    670
+   ],
+   "size": [
+    400,
+    58
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "link": 2
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "stop_at_clip_layer",
+     "locked": null,
+     "name": "stop_at_clip_layer",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "stop_at_clip_layer"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CLIP",
+     "locked": null,
+     "name": "CLIP",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      3,
+      4
+     ]
+    }
+   ],
+   "title": "Clip skip  (-1 = A1111 \"1\",  -2 = A1111 \"2\")",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "CLIPSetLastLayer"
+   },
+   "widgets_values": [
+    -1
+   ],
+   "widgets_values_named": {
+    "stop_at_clip_layer": -1
+   }
+  },
+  {
+   "id": 4,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    502,
+    386
+   ],
+   "size": [
+    620,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      5,
+      102
+     ]
+    }
+   ],
+   "title": "Prompt",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "value": ""
+   }
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1146,
+    386
+   ],
+   "size": [
+    620,
+    200
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      6,
+      103
+     ]
+    }
+   ],
+   "title": "Negative prompt",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "value": ""
+   }
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    24,
+    878
+   ],
+   "size": [
+    380,
+    460
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "choose file to upload",
+     "locked": null,
+     "name": "upload",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      7,
+      8
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MASK",
+     "locked": null,
+     "name": "MASK",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MASK",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "img2img input image",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "a1111test_00040-1678103827.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "a1111test_00040-1678103827.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 7,
+   "type": "Seed (rgthree)",
+   "pos": [
+    428,
+    878
+   ],
+   "size": [
+    340,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": null,
+     "locked": null,
+     "name": "SEED",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 3,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      86,
+      104
+     ]
+    }
+   ],
+   "title": "Seed  (-1 = random)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "randomMax": 1125899906842624,
+    "randomMin": 0
+   },
+   "widgets_values": [
+    -1,
+    "",
+    "",
+    "okay"
+   ],
+   "widgets_values_named": {
+    "seed": -1,
+    "\ud83c\udfb2 Randomize Each Time": "",
+    "\ud83c\udfb2 New Fixed Random": "",
+    "USE_LAST_SEED": "okay"
+   }
+  },
+  {
+   "id": 8,
+   "type": "Sampler Selector (Image Saver)",
+   "pos": [
+    428,
+    1062
+   ],
+   "size": [
+    340,
+    78
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler",
+     "locked": null,
+     "name": "sampler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      73
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      100
+     ]
+    }
+   ],
+   "title": "Sampling method",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "Sampler Selector (Image Saver)"
+   },
+   "widgets_values": [
+    "dpmpp_3m_sde_gpu"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "dpmpp_3m_sde_gpu"
+   }
+  },
+  {
+   "id": 9,
+   "type": "Scheduler Selector (Comfy) (Image Saver)",
+   "pos": [
+    428,
+    1194
+   ],
+   "size": [
+    340,
+    78
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler",
+     "locked": null,
+     "name": "scheduler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler",
+     "locked": null,
+     "name": "scheduler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      75
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler_name",
+     "locked": null,
+     "name": "scheduler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      101
+     ]
+    }
+   ],
+   "title": "Schedule type",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "Scheduler Selector (Comfy) (Image Saver)"
+   },
+   "widgets_values": [
+    "exponential"
+   ],
+   "widgets_values_named": {
+    "scheduler": "exponential"
+   }
+  },
+  {
+   "id": 10,
+   "type": "mxSlider",
+   "pos": [
+    428,
+    1326
+   ],
+   "size": [
+    340,
+    30
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xi",
+     "locked": null,
+     "name": "Xi",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "Xi"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xf",
+     "locked": null,
+     "name": "Xf",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "Xf"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "isfloatX",
+     "locked": null,
+     "name": "isfloatX",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "isfloatX"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "",
+     "locked": null,
+     "name": "",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      76,
+      80,
+      82,
+      97
+     ]
+    }
+   ],
+   "title": "Sampling steps",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "mxSlider",
+    "value": 25,
+    "min": 1,
+    "max": 150,
+    "step": 1,
+    "decimals": 0,
+    "snap": true
+   },
+   "widgets_values": [
+    25,
+    25,
+    0
+   ],
+   "widgets_values_named": {
+    "Xi": 25,
+    "Xf": 25,
+    "isfloatX": 0
+   }
+  },
+  {
+   "id": 11,
+   "type": "mxSlider",
+   "pos": [
+    428,
+    1410
+   ],
+   "size": [
+    340,
+    30
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xi",
+     "locked": null,
+     "name": "Xi",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "Xi"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xf",
+     "locked": null,
+     "name": "Xf",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "Xf"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "isfloatX",
+     "locked": null,
+     "name": "isfloatX",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "isfloatX"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "",
+     "locked": null,
+     "name": "",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      72,
+      98
+     ]
+    }
+   ],
+   "title": "CFG Scale",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "mxSlider",
+    "value": 4,
+    "min": 1,
+    "max": 30,
+    "step": 0.5,
+    "decimals": 1,
+    "snap": true
+   },
+   "widgets_values": [
+    4,
+    4,
+    1
+   ],
+   "widgets_values_named": {
+    "Xi": 4,
+    "Xf": 4,
+    "isfloatX": 1
+   }
+  },
+  {
+   "id": 12,
+   "type": "mxSlider",
+   "pos": [
+    428,
+    1494
+   ],
+   "size": [
+    340,
+    30
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xi",
+     "locked": null,
+     "name": "Xi",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "Xi"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xf",
+     "locked": null,
+     "name": "Xf",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "Xf"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "isfloatX",
+     "locked": null,
+     "name": "isfloatX",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "isfloatX"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "",
+     "locked": null,
+     "name": "",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      83,
+      107
+     ]
+    }
+   ],
+   "title": "Denoising strength",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "mxSlider",
+    "value": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "decimals": 2,
+    "snap": true
+   },
+   "widgets_values": [
+    0,
+    0.5,
+    1
+   ],
+   "widgets_values_named": {
+    "Xi": 0,
+    "Xf": 0.5,
+    "isfloatX": 1
+   }
+  },
+  {
+   "id": 13,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    428,
+    1578
+   ],
+   "size": [
+    437.0884765625,
+    58
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "BOOLEAN",
+     "locked": null,
+     "name": "BOOLEAN",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      77
+     ]
+    }
+   ],
+   "title": "Discard penultimate sigma (ON for DPM++ 3M SDE / DPM2)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    true
+   ],
+   "widgets_values_named": {
+    "value": true
+   }
+  },
+  {
+   "id": 14,
+   "type": "TiledDiffusion",
+   "pos": [
+    1347.0884765625,
+    878
+   ],
+   "size": [
+    360,
+    154
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 68
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "method",
+     "locked": null,
+     "name": "method",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "method"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "tile_width",
+     "locked": null,
+     "name": "tile_width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "tile_width"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "tile_height",
+     "locked": null,
+     "name": "tile_height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "tile_height"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "tile_overlap",
+     "locked": null,
+     "name": "tile_overlap",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "tile_overlap"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "tile_batch_size",
+     "locked": null,
+     "name": "tile_batch_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "tile_batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      69
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "TiledDiffusion"
+   },
+   "widgets_values": [
+    "Mixture of Diffusers",
+    768,
+    768,
+    384,
+    4
+   ],
+   "widgets_values_named": {
+    "method": "Mixture of Diffusers",
+    "tile_width": 768,
+    "tile_height": 768,
+    "tile_overlap": 384,
+    "tile_batch_size": 4
+   }
+  },
+  {
+   "id": 15,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    1347.0884765625,
+    1086
+   ],
+   "size": [
+    360,
+    58
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model_name",
+     "locked": null,
+     "name": "model_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "UPSCALE_MODEL",
+     "locked": null,
+     "name": "UPSCALE_MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "UPSCALE_MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Upscaler",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "UpscaleModelLoader"
+   },
+   "widgets_values": [
+    "4x_NMKD-Superscale-Artisoftject_210000_G.safetensors"
+   ],
+   "widgets_values_named": {
+    "model_name": "4x_NMKD-Superscale-Artisoftject_210000_G.safetensors"
+   }
+  },
+  {
+   "id": 16,
+   "type": "mxSlider",
+   "pos": [
+    1347.0884765625,
+    1198
+   ],
+   "size": [
+    340,
+    30
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xi",
+     "locked": null,
+     "name": "Xi",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "Xi"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Xf",
+     "locked": null,
+     "name": "Xf",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "Xf"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "isfloatX",
+     "locked": null,
+     "name": "isfloatX",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "isfloatX"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "",
+     "locked": null,
+     "name": "",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      11,
+      13
+     ]
+    }
+   ],
+   "title": "Scale Factor",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "mxSlider",
+    "value": 2,
+    "min": 1,
+    "max": 8,
+    "step": 0.05,
+    "decimals": 2,
+    "snap": true
+   },
+   "widgets_values": [
+    2,
+    2,
+    1
+   ],
+   "widgets_values_named": {
+    "Xi": 2,
+    "Xf": 2,
+    "isfloatX": 1
+   }
+  },
+  {
+   "id": 17,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    1347.0884765625,
+    1282
+   ],
+   "size": [
+    360,
+    46
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "upscale_model",
+     "locked": null,
+     "name": "upscale_model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "UPSCALE_MODEL",
+     "pos": null,
+     "link": 9
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      14
+     ]
+    }
+   ],
+   "title": "Upscale with model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ImageUpscaleWithModel"
+   }
+  },
+  {
+   "id": 18,
+   "type": "LoadDA3Model",
+   "pos": [
+    24,
+    1898
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model_name",
+     "locked": null,
+     "name": "model_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "weight_dtype",
+     "locked": null,
+     "name": "weight_dtype",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "DA3_MODEL",
+     "locked": null,
+     "name": "DA3_MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "DA3_MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      22
+     ]
+    }
+   ],
+   "title": "Depth Anything 3 model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "LoadDA3Model"
+   },
+   "widgets_values": [
+    "depth_anything_3_mono_large.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "model_name": "depth_anything_3_mono_large.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 19,
+   "type": "DA3Inference",
+   "pos": [
+    24,
+    2034
+   ],
+   "size": [
+    380,
+    126
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "da3_model",
+     "locked": null,
+     "name": "da3_model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "DA3_MODEL",
+     "pos": null,
+     "link": 22
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 42
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "resolution",
+     "locked": null,
+     "name": "resolution",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "resize_method",
+     "locked": null,
+     "name": "resize_method",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_method"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "mode",
+     "locked": null,
+     "name": "mode",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "mode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "da3_geometry",
+     "locked": null,
+     "name": "da3_geometry",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "DA3_GEOMETRY",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      23
+     ]
+    }
+   ],
+   "title": "Depth Anything 3 (resolution = detail)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "DA3Inference"
+   },
+   "widgets_values": [
+    1008,
+    "upper_bound_resize",
+    "mono"
+   ],
+   "widgets_values_named": {
+    "resolution": 1008,
+    "resize_method": "upper_bound_resize",
+    "mode": "mono"
+   }
+  },
+  {
+   "id": 20,
+   "type": "DA3Render",
+   "pos": [
+    24,
+    2214
+   ],
+   "size": [
+    380,
+    106
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "da3_geometry",
+     "locked": null,
+     "name": "da3_geometry",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "DA3_GEOMETRY",
+     "pos": null,
+     "link": 23
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "output",
+     "locked": null,
+     "name": "output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "output"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "normalization",
+     "locked": null,
+     "name": "output.normalization",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "output.normalization"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "apply_sky_clip",
+     "locked": null,
+     "name": "output.apply_sky_clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "output.apply_sky_clip"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      43,
+      44
+     ]
+    }
+   ],
+   "title": "Depth map (v2_style = ControlNet-friendly)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "DA3Render"
+   },
+   "widgets_values": [
+    "depth",
+    "v2_style",
+    false
+   ],
+   "widgets_values_named": {
+    "output": "depth",
+    "output.normalization": "v2_style",
+    "output.apply_sky_clip": false
+   }
+  },
+  {
+   "id": 21,
+   "type": "ControlNetLoader",
+   "pos": [
+    24,
+    1786
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net_name",
+     "locked": null,
+     "name": "control_net_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "control_net_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONTROL_NET",
+     "locked": null,
+     "name": "CONTROL_NET",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      41
+     ]
+    }
+   ],
+   "title": "Model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetLoader"
+   },
+   "widgets_values": [
+    "controlnetpp_sd15_depth.safetensors"
+   ],
+   "widgets_values_named": {
+    "control_net_name": "controlnetpp_sd15_depth.safetensors"
+   }
+  },
+  {
+   "id": 22,
+   "type": "ControlNetApplyAdvanced",
+   "pos": [
+    24,
+    2374
+   ],
+   "size": [
+    380,
+    186
+   ],
+   "flags": {},
+   "order": 62,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 39
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 40
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net",
+     "locked": null,
+     "name": "control_net",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "link": 41
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 43
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "VAE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "start_percent",
+     "locked": null,
+     "name": "start_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "end_percent",
+     "locked": null,
+     "name": "end_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      45
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      46
+     ]
+    }
+   ],
+   "title": "Control Weight / Starting / Ending step",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetApplyAdvanced"
+   },
+   "widgets_values": [
+    1,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "strength": 1,
+    "start_percent": 0,
+    "end_percent": 1
+   }
+  },
+  {
+   "id": 23,
+   "type": "PreviewImage",
+   "pos": [
+    24,
+    2614
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 63,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 44
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Preprocessor preview",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    482,
+    1898
+   ],
+   "size": [
+    380,
+    106
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 48
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "upscale_method",
+     "locked": null,
+     "name": "upscale_method",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "megapixels",
+     "locked": null,
+     "name": "megapixels",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "resolution_steps",
+     "locked": null,
+     "name": "resolution_steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "resolution_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      28
+     ]
+    }
+   ],
+   "title": "Marigold works at ~1 megapixel",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    1,
+    16
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "megapixels": 1,
+    "resolution_steps": 16
+   }
+  },
+  {
+   "id": 25,
+   "type": "MarigoldV2PostProcess",
+   "pos": [
+    482,
+    2058
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 67,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 37
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "prediction",
+     "locked": null,
+     "name": "prediction",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "prediction"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      38
+     ]
+    }
+   ],
+   "title": "Marigold V2 depth map",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "MarigoldV2PostProcess"
+   },
+   "widgets_values": [
+    "depth"
+   ],
+   "widgets_values_named": {
+    "prediction": "depth"
+   }
+  },
+  {
+   "id": 26,
+   "type": "VRAM_Debug",
+   "pos": [
+    482,
+    2170
+   ],
+   "size": [
+    380,
+    186
+   ],
+   "flags": {},
+   "order": 68,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "any_input",
+     "locked": null,
+     "name": "any_input",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image_pass",
+     "locked": null,
+     "name": "image_pass",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 38
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model_pass",
+     "locked": null,
+     "name": "model_pass",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "MODEL",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "empty_cache",
+     "locked": null,
+     "name": "empty_cache",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "empty_cache"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "gc_collect",
+     "locked": null,
+     "name": "gc_collect",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "gc_collect"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "unload_all_models",
+     "locked": null,
+     "name": "unload_all_models",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "unload_all_models"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "any_output",
+     "locked": null,
+     "name": "any_output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image_pass",
+     "locked": null,
+     "name": "image_pass",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      49,
+      50
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model_pass",
+     "locked": null,
+     "name": "model_pass",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "freemem_before",
+     "localized_name": "freemem_before",
+     "locked": null,
+     "name": "freemem_before",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "freemem_after",
+     "localized_name": "freemem_after",
+     "locked": null,
+     "name": "freemem_after",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Unload Marigold from VRAM before sampling",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VRAM_Debug"
+   },
+   "widgets_values": [
+    true,
+    true,
+    true
+   ],
+   "widgets_values_named": {
+    "empty_cache": true,
+    "gc_collect": true,
+    "unload_all_models": true
+   }
+  },
+  {
+   "id": 27,
+   "type": "ControlNetLoader",
+   "pos": [
+    482,
+    1786
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net_name",
+     "locked": null,
+     "name": "control_net_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "control_net_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONTROL_NET",
+     "locked": null,
+     "name": "CONTROL_NET",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      47
+     ]
+    }
+   ],
+   "title": "Model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetLoader"
+   },
+   "widgets_values": [
+    "controlnetpp_sd15_depth.safetensors"
+   ],
+   "widgets_values_named": {
+    "control_net_name": "controlnetpp_sd15_depth.safetensors"
+   }
+  },
+  {
+   "id": 28,
+   "type": "ControlNetApplyAdvanced",
+   "pos": [
+    482,
+    2410
+   ],
+   "size": [
+    380,
+    186
+   ],
+   "flags": {},
+   "order": 69,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 45
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 46
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net",
+     "locked": null,
+     "name": "control_net",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "link": 47
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 49
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "VAE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "start_percent",
+     "locked": null,
+     "name": "start_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "end_percent",
+     "locked": null,
+     "name": "end_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      51
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      52
+     ]
+    }
+   ],
+   "title": "Control Weight / Starting / Ending step",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetApplyAdvanced"
+   },
+   "widgets_values": [
+    1,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "strength": 1,
+    "start_percent": 0,
+    "end_percent": 1
+   }
+  },
+  {
+   "id": 29,
+   "type": "PreviewImage",
+   "pos": [
+    482,
+    2650
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 70,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Preprocessor preview",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 30,
+   "type": "EoMTADE20KSegmentation",
+   "pos": [
+    940,
+    1898
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 54
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "model"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "precision",
+     "locked": null,
+     "name": "precision",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "precision"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "seg_map",
+     "locked": null,
+     "name": "seg_map",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      55,
+      56
+     ]
+    }
+   ],
+   "title": "EoMT ADE20K segmentation",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "EoMTADE20KSegmentation"
+   },
+   "widgets_values": [
+    "eomt_ade20k_panoptic_giant_1280",
+    "fp16"
+   ],
+   "widgets_values_named": {
+    "model": "eomt_ade20k_panoptic_giant_1280",
+    "precision": "fp16"
+   }
+  },
+  {
+   "id": 31,
+   "type": "ControlNetLoader",
+   "pos": [
+    940,
+    1786
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net_name",
+     "locked": null,
+     "name": "control_net_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "control_net_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONTROL_NET",
+     "locked": null,
+     "name": "CONTROL_NET",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      53
+     ]
+    }
+   ],
+   "title": "Model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetLoader"
+   },
+   "widgets_values": [
+    "controlnetpp_sd15_seg_ade20k.safetensors"
+   ],
+   "widgets_values_named": {
+    "control_net_name": "controlnetpp_sd15_seg_ade20k.safetensors"
+   }
+  },
+  {
+   "id": 32,
+   "type": "ControlNetApplyAdvanced",
+   "pos": [
+    940,
+    2034
+   ],
+   "size": [
+    380,
+    186
+   ],
+   "flags": {},
+   "order": 71,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 51
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 52
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net",
+     "locked": null,
+     "name": "control_net",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "link": 53
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 55
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "VAE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "start_percent",
+     "locked": null,
+     "name": "start_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "end_percent",
+     "locked": null,
+     "name": "end_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      57
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      58
+     ]
+    }
+   ],
+   "title": "Control Weight / Starting / Ending step",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetApplyAdvanced"
+   },
+   "widgets_values": [
+    1,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "strength": 1,
+    "start_percent": 0,
+    "end_percent": 1
+   }
+  },
+  {
+   "id": 33,
+   "type": "PreviewImage",
+   "pos": [
+    940,
+    2274
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Preprocessor preview",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 34,
+   "type": "ControlNetLoader",
+   "pos": [
+    1398,
+    1786
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net_name",
+     "locked": null,
+     "name": "control_net_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "control_net_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONTROL_NET",
+     "locked": null,
+     "name": "CONTROL_NET",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      59
+     ]
+    }
+   ],
+   "title": "Model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetLoader"
+   },
+   "widgets_values": [
+    "control_v11f1e_sd15_tile.safetensors"
+   ],
+   "widgets_values_named": {
+    "control_net_name": "control_v11f1e_sd15_tile.safetensors"
+   }
+  },
+  {
+   "id": 35,
+   "type": "ControlNetApplyAdvanced",
+   "pos": [
+    1398,
+    1898
+   ],
+   "size": [
+    380,
+    186
+   ],
+   "flags": {},
+   "order": 72,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 57
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 58
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net",
+     "locked": null,
+     "name": "control_net",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "link": 59
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 60
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "VAE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "start_percent",
+     "locked": null,
+     "name": "start_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "end_percent",
+     "locked": null,
+     "name": "end_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      61
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      62
+     ]
+    }
+   ],
+   "title": "Control Weight / Starting / Ending step",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetApplyAdvanced"
+   },
+   "widgets_values": [
+    0.6,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "strength": 0.6,
+    "start_percent": 0,
+    "end_percent": 1
+   }
+  },
+  {
+   "id": 36,
+   "type": "CannyEdgePreprocessor",
+   "pos": [
+    1856,
+    1898
+   ],
+   "size": [
+    380,
+    106
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 64
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "low_threshold",
+     "locked": null,
+     "name": "low_threshold",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "low_threshold"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "high_threshold",
+     "locked": null,
+     "name": "high_threshold",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "high_threshold"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "resolution",
+     "locked": null,
+     "name": "resolution",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      66,
+      67
+     ]
+    }
+   ],
+   "title": "Canny",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "CannyEdgePreprocessor"
+   },
+   "widgets_values": [
+    100,
+    200,
+    512
+   ],
+   "widgets_values_named": {
+    "low_threshold": 100,
+    "high_threshold": 200,
+    "resolution": 512
+   }
+  },
+  {
+   "id": 37,
+   "type": "ControlNetLoader",
+   "pos": [
+    1856,
+    1786
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net_name",
+     "locked": null,
+     "name": "control_net_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "control_net_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONTROL_NET",
+     "locked": null,
+     "name": "CONTROL_NET",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      63
+     ]
+    }
+   ],
+   "title": "Model",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetLoader"
+   },
+   "widgets_values": [
+    "control_v11p_sd15_canny.safetensors"
+   ],
+   "widgets_values_named": {
+    "control_net_name": "control_v11p_sd15_canny.safetensors"
+   }
+  },
+  {
+   "id": 38,
+   "type": "ControlNetApplyAdvanced",
+   "pos": [
+    1856,
+    2058
+   ],
+   "size": [
+    380,
+    186
+   ],
+   "flags": {},
+   "order": 73,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 61
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 62
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "control_net",
+     "locked": null,
+     "name": "control_net",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONTROL_NET",
+     "pos": null,
+     "link": 63
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 66
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "VAE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "start_percent",
+     "locked": null,
+     "name": "start_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "end_percent",
+     "locked": null,
+     "name": "end_percent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      70
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      71
+     ]
+    }
+   ],
+   "title": "Control Weight / Starting / Ending step",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ControlNetApplyAdvanced"
+   },
+   "widgets_values": [
+    1,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "strength": 1,
+    "start_percent": 0,
+    "end_percent": 1
+   }
+  },
+  {
+   "id": 39,
+   "type": "PreviewImage",
+   "pos": [
+    1856,
+    2298
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 65,
+   "mode": 4,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 67
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Preprocessor preview",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 40,
+   "type": "UNETLoader",
+   "pos": [
+    3890,
+    386
+   ],
+   "size": [
+    360,
+    82
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "unet_name",
+     "locked": null,
+     "name": "unet_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "weight_dtype",
+     "locked": null,
+     "name": "weight_dtype",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      24
+     ]
+    }
+   ],
+   "title": "Marigold: Qwen-Image-Edit 2509 (int8)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "qwen_image_edit_2509_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "qwen_image_edit_2509_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 41,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    3890,
+    522
+   ],
+   "size": [
+    360,
+    82
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 24
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "lora_name",
+     "locked": null,
+     "name": "lora_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength_model",
+     "locked": null,
+     "name": "strength_model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      25
+     ]
+    }
+   ],
+   "title": "Marigold V2 depth LoRA",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "marigold_v2_depth_log_stage2.safetensors",
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "marigold_v2_depth_log_stage2.safetensors",
+    "strength_model": 1
+   }
+  },
+  {
+   "id": 42,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    3890,
+    658
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 25
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "shift",
+     "locked": null,
+     "name": "shift",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "shift"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampling",
+     "locked": null,
+     "name": "sampling",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampling"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    1.73,
+    "img_to_img_velocity"
+   ],
+   "widgets_values_named": {
+    "shift": 1.73,
+    "sampling": "img_to_img_velocity"
+   }
+  },
+  {
+   "id": 43,
+   "type": "ConditioningLoader",
+   "pos": [
+    3890,
+    794
+   ],
+   "size": [
+    360,
+    58
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "conditioning_name",
+     "locked": null,
+     "name": "conditioning_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "conditioning_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONDITIONING",
+     "locked": null,
+     "name": "CONDITIONING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ConditioningLoader"
+   },
+   "widgets_values": [
+    "marigold_v2_depth_conditioning.safetensors"
+   ],
+   "widgets_values_named": {
+    "conditioning_name": "marigold_v2_depth_conditioning.safetensors"
+   }
+  },
+  {
+   "id": 44,
+   "type": "VAELoader",
+   "pos": [
+    3890,
+    906
+   ],
+   "size": [
+    360,
+    58
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae_name",
+     "locked": null,
+     "name": "vae_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "VAE",
+     "locked": null,
+     "name": "VAE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      29,
+      36
+     ]
+    }
+   ],
+   "title": "Marigold VAE",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "marigold_v2_depth_log_stage2_vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "marigold_v2_depth_log_stage2_vae.safetensors"
+   }
+  },
+  {
+   "id": 45,
+   "type": "BasicGuider",
+   "pos": [
+    3890,
+    1018
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 26
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "conditioning",
+     "locked": null,
+     "name": "conditioning",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "GUIDER",
+     "locked": null,
+     "name": "GUIDER",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "GUIDER",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "BasicGuider"
+   }
+  },
+  {
+   "id": 46,
+   "type": "DisableNoise",
+   "pos": [
+    4274,
+    386
+   ],
+   "size": [
+    220,
+    26
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "NOISE",
+     "locked": null,
+     "name": "NOISE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "NOISE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "DisableNoise"
+   }
+  },
+  {
+   "id": 47,
+   "type": "KSamplerSelect",
+   "pos": [
+    4274,
+    466
+   ],
+   "size": [
+    220,
+    58
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "SAMPLER",
+     "locked": null,
+     "name": "SAMPLER",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SAMPLER",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   }
+  },
+  {
+   "id": 48,
+   "type": "ManualSigmas",
+   "pos": [
+    4274,
+    578
+   ],
+   "size": [
+    220,
+    58
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas",
+     "locked": null,
+     "name": "sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "sigmas"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "SIGMAS",
+     "locked": null,
+     "name": "SIGMAS",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ManualSigmas"
+   },
+   "widgets_values": [
+    "0.5, 0"
+   ],
+   "widgets_values_named": {
+    "sigmas": "0.5, 0"
+   }
+  },
+  {
+   "id": 49,
+   "type": "VAEEncode",
+   "pos": [
+    4274,
+    690
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "pixels",
+     "locked": null,
+     "name": "pixels",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 28
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "LATENT",
+     "locked": null,
+     "name": "LATENT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 50,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    4274,
+    790
+   ],
+   "size": [
+    260,
+    106
+   ],
+   "flags": {},
+   "order": 64,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "noise",
+     "locked": null,
+     "name": "noise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "NOISE",
+     "pos": null,
+     "link": 30
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "guider",
+     "locked": null,
+     "name": "guider",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "GUIDER",
+     "pos": null,
+     "link": 31
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler",
+     "locked": null,
+     "name": "sampler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SAMPLER",
+     "pos": null,
+     "link": 32
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas",
+     "locked": null,
+     "name": "sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "link": 33
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "latent_image",
+     "locked": null,
+     "name": "latent_image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "output",
+     "locked": null,
+     "name": "output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      35
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "denoised_output",
+     "locked": null,
+     "name": "denoised_output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 51,
+   "type": "VAEDecode",
+   "pos": [
+    4274,
+    950
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 66,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "samples",
+     "locked": null,
+     "name": "samples",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 35
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 52,
+   "type": "Image Saver",
+   "pos": [
+    24,
+    3100
+   ],
+   "size": [
+    380,
+    622
+   ],
+   "flags": {},
+   "order": 77,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 94
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "filename",
+     "locked": null,
+     "name": "filename",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "filename"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "path",
+     "locked": null,
+     "name": "path",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "path"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "extension",
+     "locked": null,
+     "name": "extension",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "extension"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "steps",
+     "locked": null,
+     "name": "steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 97
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "cfg",
+     "locked": null,
+     "name": "cfg",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 98
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "modelname",
+     "locked": null,
+     "name": "modelname",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "modelname"
+     },
+     "link": 99
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": 100
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler",
+     "locked": null,
+     "name": "scheduler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": 101
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "positive"
+     },
+     "link": 102
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "negative"
+     },
+     "link": 103
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "seed_value",
+     "locked": null,
+     "name": "seed_value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "seed_value"
+     },
+     "link": 104
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 105
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 106
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "lossless_webp",
+     "locked": null,
+     "name": "lossless_webp",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "lossless_webp"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "quality_jpeg_or_webp",
+     "locked": null,
+     "name": "quality_jpeg_or_webp",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "quality_jpeg_or_webp"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "optimize_png",
+     "locked": null,
+     "name": "optimize_png",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "optimize_png"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "counter",
+     "locked": null,
+     "name": "counter",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "counter"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "denoise",
+     "locked": null,
+     "name": "denoise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": 107
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip_skip",
+     "locked": null,
+     "name": "clip_skip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "clip_skip"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "time_format",
+     "locked": null,
+     "name": "time_format",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "time_format"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "save_workflow_as_json",
+     "locked": null,
+     "name": "save_workflow_as_json",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "save_workflow_as_json"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "embed_workflow_in_png",
+     "locked": null,
+     "name": "embed_workflow_in_png",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "embed_workflow_in_png"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "title": "Save (writes A1111-style PNG Info)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "Image Saver"
+   },
+   "widgets_values": [
+    "%time_%basemodelname_%seed",
+    "A1111port",
+    "png",
+    20,
+    7,
+    "",
+    "",
+    "normal",
+    "unknown",
+    "unknown",
+    0,
+    512,
+    512,
+    true,
+    100,
+    false,
+    0,
+    1,
+    0,
+    "%Y-%m-%d-%H%M%S",
+    false,
+    true
+   ],
+   "widgets_values_named": {
+    "filename": "%time_%basemodelname_%seed",
+    "path": "A1111port",
+    "extension": "png",
+    "steps": 20,
+    "cfg": 7,
+    "modelname": "",
+    "sampler_name": "",
+    "scheduler": "normal",
+    "positive": "unknown",
+    "negative": "unknown",
+    "seed_value": 0,
+    "width": 512,
+    "height": 512,
+    "lossless_webp": true,
+    "quality_jpeg_or_webp": 100,
+    "optimize_png": false,
+    "counter": 0,
+    "denoise": 1,
+    "clip_skip": 0,
+    "time_format": "%Y-%m-%d-%H%M%S",
+    "save_workflow_as_json": false,
+    "embed_workflow_in_png": true
+   }
+  },
+  {
+   "id": 53,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    428,
+    3100
+   ],
+   "size": [
+    700,
+    640
+   ],
+   "flags": {},
+   "order": 78,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": null,
+     "locked": null,
+     "name": "image_a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 95
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": null,
+     "locked": null,
+     "name": "image_b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 96
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": null,
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 3,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Compare: result (A) vs upscaled input (B)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [
+    []
+   ],
+   "widgets_values_named": {
+    "rgthree_comparer": {
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 54,
+   "type": "smZ Settings",
+   "pos": [
+    2434,
+    700
+   ],
+   "size": [
+    380,
+    562
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "*",
+     "locked": null,
+     "name": "*",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 1
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Prompt word wrap length limit",
+     "locked": null,
+     "name": "Prompt word wrap length limit",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "Prompt word wrap length limit"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "enable_emphasis",
+     "locked": null,
+     "name": "enable_emphasis",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "enable_emphasis"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "RNG",
+     "locked": null,
+     "name": "RNG",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "RNG"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "disable_nan_check",
+     "locked": null,
+     "name": "disable_nan_check",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "disable_nan_check"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "eta",
+     "locked": null,
+     "name": "eta",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "eta"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "s_churn",
+     "locked": null,
+     "name": "s_churn",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "s_churn"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "s_tmin",
+     "locked": null,
+     "name": "s_tmin",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "s_tmin"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "s_tmax",
+     "locked": null,
+     "name": "s_tmax",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "s_tmax"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "s_noise",
+     "locked": null,
+     "name": "s_noise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "s_noise"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "ENSD",
+     "locked": null,
+     "name": "ENSD",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "ENSD"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "skip_early_cond",
+     "locked": null,
+     "name": "skip_early_cond",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "skip_early_cond"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sgm_noise_multiplier",
+     "locked": null,
+     "name": "sgm_noise_multiplier",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "sgm_noise_multiplier"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "upcast_sampling",
+     "locked": null,
+     "name": "upcast_sampling",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "upcast_sampling"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "NGMS",
+     "locked": null,
+     "name": "NGMS",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "NGMS"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "NGMS all steps",
+     "locked": null,
+     "name": "NGMS all steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "NGMS all steps"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "pad_cond_uncond",
+     "locked": null,
+     "name": "pad_cond_uncond",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "pad_cond_uncond"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "batch_cond_uncond",
+     "locked": null,
+     "name": "batch_cond_uncond",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "batch_cond_uncond"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Use previous prompt editing timelines",
+     "locked": null,
+     "name": "Use previous prompt editing timelines",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "Use previous prompt editing timelines"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "Use CFGDenoiser",
+     "locked": null,
+     "name": "Use CFGDenoiser",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "Use CFGDenoiser"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "debug",
+     "locked": null,
+     "name": "debug",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "debug"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "*",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      68,
+      74
+     ]
+    }
+   ],
+   "title": "A1111 compatibility (GPU noise like A1111)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "showOutputText": true,
+    "Node name for S&R": "smZ Settings"
+   },
+   "widgets_values": [
+    "{\"show_headings\":true,\"show_descriptions\":false,\"mode\":\"*\"}",
+    "Stable Diffusion",
+    "",
+    20,
+    true,
+    "",
+    "gpu",
+    "Compute Settings",
+    "",
+    true,
+    "Sampler parameters",
+    "",
+    1,
+    "",
+    0,
+    "",
+    0,
+    "",
+    0,
+    "",
+    1,
+    "",
+    0,
+    "",
+    0,
+    "",
+    false,
+    "",
+    true,
+    "Optimizations",
+    "",
+    0,
+    "",
+    false,
+    "",
+    false,
+    "",
+    true,
+    "Compatibility",
+    "",
+    false,
+    "Experimental",
+    "",
+    false,
+    "",
+    false
+   ],
+   "widgets_values_named": {
+    "extra": "{\"show_headings\":true,\"show_descriptions\":false,\"mode\":\"*\"}",
+    "\u3164": "Stable Diffusion",
+    "info_comma_padding_backtrack": "",
+    "Prompt word wrap length limit": 20,
+    "enable_emphasis": true,
+    "info_RNG": "",
+    "RNG": "gpu",
+    "\u3164\u3164": "Compute Settings",
+    "info_disable_nan_check": "",
+    "disable_nan_check": true,
+    "\u3164\u3164\u3164": "Sampler parameters",
+    "info_eta_ancestral": "",
+    "eta": 1,
+    "info_s_churn": "",
+    "s_churn": 0,
+    "info_s_tmin": "",
+    "s_tmin": 0,
+    "info_s_tmax": "",
+    "s_tmax": 0,
+    "info_s_noise": "",
+    "s_noise": 1,
+    "info_eta_noise_seed_delta": "",
+    "ENSD": 0,
+    "info_skip_early_cond": "",
+    "skip_early_cond": 0,
+    "info_sgm_noise_multiplier": "",
+    "sgm_noise_multiplier": false,
+    "info_upcast_sampling": "",
+    "upcast_sampling": true,
+    "\u3164\u3164\u3164\u3164": "Optimizations",
+    "info_NGMS": "",
+    "NGMS": 0,
+    "info_NGMS_all_steps": "",
+    "NGMS all steps": false,
+    "info_pad_cond_uncond": "",
+    "pad_cond_uncond": false,
+    "info_batch_cond_uncond": "",
+    "batch_cond_uncond": true,
+    "\u3164\u3164\u3164\u3164\u3164": "Compatibility",
+    "info_use_prev_scheduling": "",
+    "Use previous prompt editing timelines": false,
+    "\u3164\u3164\u3164\u3164\u3164\u3164": "Experimental",
+    "info_use_CFGDenoiser": "",
+    "Use CFGDenoiser": false,
+    "info_debug": "",
+    "debug": false
+   }
+  },
+  {
+   "id": 55,
+   "type": "smZ CLIPTextEncode",
+   "pos": [
+    2838,
+    386
+   ],
+   "size": [
+    340,
+    160
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "link": 3
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text",
+     "locked": null,
+     "name": "text",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 5
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "parser",
+     "locked": null,
+     "name": "parser",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "parser"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "mean_normalization",
+     "locked": null,
+     "name": "mean_normalization",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mean_normalization"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "multi_conditioning",
+     "locked": null,
+     "name": "multi_conditioning",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "multi_conditioning"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "use_old_emphasis_implementation",
+     "locked": null,
+     "name": "use_old_emphasis_implementation",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "use_old_emphasis_implementation"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "with_SDXL",
+     "locked": null,
+     "name": "with_SDXL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "with_SDXL"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "ascore",
+     "locked": null,
+     "name": "ascore",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "ascore"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "crop_w",
+     "locked": null,
+     "name": "crop_w",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "crop_w"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "crop_h",
+     "locked": null,
+     "name": "crop_h",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "crop_h"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "target_width",
+     "locked": null,
+     "name": "target_width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "target_width"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "target_height",
+     "locked": null,
+     "name": "target_height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "target_height"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text_g",
+     "locked": null,
+     "name": "text_g",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text_g"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text_l",
+     "locked": null,
+     "name": "text_l",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text_l"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "smZ_steps",
+     "locked": null,
+     "name": "smZ_steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "smZ_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONDITIONING",
+     "locked": null,
+     "name": "CONDITIONING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "Prompt \u2192 A1111 parser",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "smZ CLIPTextEncode"
+   },
+   "widgets_values": [
+    "",
+    "A1111",
+    true,
+    true,
+    false,
+    false,
+    6,
+    1024,
+    1024,
+    0,
+    0,
+    1024,
+    1024,
+    "",
+    "",
+    1
+   ],
+   "widgets_values_named": {
+    "text": "",
+    "parser": "A1111",
+    "mean_normalization": true,
+    "multi_conditioning": true,
+    "use_old_emphasis_implementation": false,
+    "with_SDXL": false,
+    "ascore": 6,
+    "width": 1024,
+    "height": 1024,
+    "crop_w": 0,
+    "crop_h": 0,
+    "target_width": 1024,
+    "target_height": 1024,
+    "text_g": "",
+    "text_l": "",
+    "smZ_steps": 1
+   }
+  },
+  {
+   "id": 56,
+   "type": "smZ CLIPTextEncode",
+   "pos": [
+    2838,
+    600
+   ],
+   "size": [
+    340,
+    160
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "link": 4
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text",
+     "locked": null,
+     "name": "text",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 6
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "parser",
+     "locked": null,
+     "name": "parser",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "parser"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "mean_normalization",
+     "locked": null,
+     "name": "mean_normalization",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mean_normalization"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "multi_conditioning",
+     "locked": null,
+     "name": "multi_conditioning",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "multi_conditioning"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "use_old_emphasis_implementation",
+     "locked": null,
+     "name": "use_old_emphasis_implementation",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "use_old_emphasis_implementation"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "with_SDXL",
+     "locked": null,
+     "name": "with_SDXL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "with_SDXL"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "ascore",
+     "locked": null,
+     "name": "ascore",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "ascore"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "crop_w",
+     "locked": null,
+     "name": "crop_w",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "crop_w"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "crop_h",
+     "locked": null,
+     "name": "crop_h",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "crop_h"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "target_width",
+     "locked": null,
+     "name": "target_width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "target_width"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "target_height",
+     "locked": null,
+     "name": "target_height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "target_height"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text_g",
+     "locked": null,
+     "name": "text_g",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text_g"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text_l",
+     "locked": null,
+     "name": "text_l",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text_l"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "smZ_steps",
+     "locked": null,
+     "name": "smZ_steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "smZ_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONDITIONING",
+     "locked": null,
+     "name": "CONDITIONING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      40
+     ]
+    }
+   ],
+   "title": "Negative \u2192 A1111 parser",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "smZ CLIPTextEncode"
+   },
+   "widgets_values": [
+    "",
+    "A1111",
+    true,
+    true,
+    false,
+    false,
+    6,
+    1024,
+    1024,
+    0,
+    0,
+    1024,
+    1024,
+    "",
+    "",
+    1
+   ],
+   "widgets_values_named": {
+    "text": "",
+    "parser": "A1111",
+    "mean_normalization": true,
+    "multi_conditioning": true,
+    "use_old_emphasis_implementation": false,
+    "with_SDXL": false,
+    "ascore": 6,
+    "width": 1024,
+    "height": 1024,
+    "crop_w": 0,
+    "crop_h": 0,
+    "target_width": 1024,
+    "target_height": 1024,
+    "text_g": "",
+    "text_l": "",
+    "smZ_steps": 1
+   }
+  },
+  {
+   "id": 57,
+   "type": "GetImageSize+",
+   "pos": [
+    2838,
+    814
+   ],
+   "size": [
+    220,
+    66
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      10
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      12
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "count",
+     "locked": null,
+     "name": "count",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "input size",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "GetImageSize+"
+   }
+  },
+  {
+   "id": 58,
+   "type": "SimpleMath+",
+   "pos": [
+    2838,
+    934
+   ],
+   "size": [
+    260,
+    98
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "a",
+     "locked": null,
+     "name": "a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 10
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "b",
+     "locked": null,
+     "name": "b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 11
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "c",
+     "locked": null,
+     "name": "c",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      15
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "target W = W*scale //8*8",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SimpleMath+"
+   },
+   "widgets_values": [
+    "(a*b)//8*8"
+   ],
+   "widgets_values_named": {
+    "value": "(a*b)//8*8"
+   }
+  },
+  {
+   "id": 59,
+   "type": "SimpleMath+",
+   "pos": [
+    2838,
+    1086
+   ],
+   "size": [
+    260,
+    98
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "a",
+     "locked": null,
+     "name": "a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 12
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "b",
+     "locked": null,
+     "name": "b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 13
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "c",
+     "locked": null,
+     "name": "c",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      16
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "target H = H*scale //8*8",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SimpleMath+"
+   },
+   "widgets_values": [
+    "(a*b)//8*8"
+   ],
+   "widgets_values_named": {
+    "value": "(a*b)//8*8"
+   }
+  },
+  {
+   "id": 60,
+   "type": "ImageScale",
+   "pos": [
+    2838,
+    1238
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 14
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "upscale_method",
+     "locked": null,
+     "name": "upscale_method",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 15
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 16
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "crop",
+     "locked": null,
+     "name": "crop",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "crop"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      17,
+      20,
+      42,
+      48,
+      54,
+      60,
+      64,
+      96
+     ]
+    }
+   ],
+   "title": "Lanczos to target size (as A1111)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "lanczos",
+    512,
+    512,
+    "disabled"
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "width": 512,
+    "height": 512,
+    "crop": "disabled"
+   }
+  },
+  {
+   "id": 61,
+   "type": "GetImageSize+",
+   "pos": [
+    2838,
+    1422
+   ],
+   "size": [
+    220,
+    66
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      18,
+      105
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      19,
+      106
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "count",
+     "locked": null,
+     "name": "count",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "upscaled size",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "GetImageSize+"
+   }
+  },
+  {
+   "id": 62,
+   "type": "SimpleMath+",
+   "pos": [
+    2838,
+    1542
+   ],
+   "size": [
+    260,
+    98
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "a",
+     "locked": null,
+     "name": "a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 18
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "b",
+     "locked": null,
+     "name": "b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 19
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "c",
+     "locked": null,
+     "name": "c",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      65
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Pixel Perfect res = min(W,H)",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SimpleMath+"
+   },
+   "widgets_values": [
+    "min(a,b)"
+   ],
+   "widgets_values_named": {
+    "value": "min(a,b)"
+   }
+  },
+  {
+   "id": 63,
+   "type": "VAEEncode",
+   "pos": [
+    2838,
+    1694
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "pixels",
+     "locked": null,
+     "name": "pixels",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 20
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "LATENT",
+     "locked": null,
+     "name": "LATENT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      91
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 64,
+   "type": "SimpleMath+",
+   "pos": [
+    3202,
+    386
+   ],
+   "size": [
+    260,
+    98
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "a",
+     "locked": null,
+     "name": "a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 76
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "b",
+     "locked": null,
+     "name": "b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 77
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "c",
+     "locked": null,
+     "name": "c",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      78
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "schedule steps = steps + discard",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SimpleMath+"
+   },
+   "widgets_values": [
+    "a+b"
+   ],
+   "widgets_values_named": {
+    "value": "a+b"
+   }
+  },
+  {
+   "id": 65,
+   "type": "KSamplerSelect",
+   "pos": [
+    3202,
+    538
+   ],
+   "size": [
+    260,
+    58
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": 73
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "SAMPLER",
+     "locked": null,
+     "name": "SAMPLER",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SAMPLER",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      89
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   }
+  },
+  {
+   "id": 66,
+   "type": "BasicScheduler",
+   "pos": [
+    3202,
+    650
+   ],
+   "size": [
+    260,
+    106
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 74
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler",
+     "locked": null,
+     "name": "scheduler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": 75
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "steps",
+     "locked": null,
+     "name": "steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 78
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "denoise",
+     "locked": null,
+     "name": "denoise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "SIGMAS",
+     "locked": null,
+     "name": "SIGMAS",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      79
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "BasicScheduler"
+   },
+   "widgets_values": [
+    "simple",
+    20,
+    1
+   ],
+   "widgets_values_named": {
+    "scheduler": "simple",
+    "steps": 20,
+    "denoise": 1
+   }
+  },
+  {
+   "id": 67,
+   "type": "Sigmas Truncate",
+   "pos": [
+    3202,
+    810
+   ],
+   "size": [
+    260,
+    58
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas",
+     "locked": null,
+     "name": "sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "link": 79
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas_until",
+     "locked": null,
+     "name": "sigmas_until",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "sigmas_until"
+     },
+     "link": 80
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "SIGMAS",
+     "locked": null,
+     "name": "SIGMAS",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      81
+     ]
+    }
+   ],
+   "title": "keep first <steps> sigmas",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "Sigmas Truncate"
+   },
+   "widgets_values": [
+    10
+   ],
+   "widgets_values_named": {
+    "sigmas_until": 10
+   }
+  },
+  {
+   "id": 68,
+   "type": "Sigmas Append",
+   "pos": [
+    3202,
+    922
+   ],
+   "size": [
+    260,
+    102
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas",
+     "locked": null,
+     "name": "sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "link": 81
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "additional_sigmas",
+     "locked": null,
+     "name": "additional_sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "SIGMAS",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "count",
+     "locked": null,
+     "name": "count",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "count"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "SIGMAS",
+     "locked": null,
+     "name": "SIGMAS",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      84
+     ]
+    }
+   ],
+   "title": "append final 0",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "Sigmas Append"
+   },
+   "widgets_values": [
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "value": 0,
+    "count": 1
+   }
+  },
+  {
+   "id": 69,
+   "type": "SimpleMath+",
+   "pos": [
+    3202,
+    1078
+   ],
+   "size": [
+    380,
+    98
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "a",
+     "locked": null,
+     "name": "a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 82
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "b",
+     "locked": null,
+     "name": "b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": 83
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "c",
+     "locked": null,
+     "name": "c",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "*",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      85
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "A1111 img2img start = steps - int(denoise*steps) - 1",
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SimpleMath+"
+   },
+   "widgets_values": [
+    "a - (min(b,0.999)*a)//1 - 1"
+   ],
+   "widgets_values_named": {
+    "value": "a - (min(b,0.999)*a)//1 - 1"
+   }
+  },
+  {
+   "id": 70,
+   "type": "SplitSigmas",
+   "pos": [
+    3202,
+    1230
+   ],
+   "size": [
+    260,
+    78
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas",
+     "locked": null,
+     "name": "sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "link": 84
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "step",
+     "locked": null,
+     "name": "step",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "step"
+     },
+     "link": 85
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "high_sigmas",
+     "locked": null,
+     "name": "high_sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "low_sigmas",
+     "locked": null,
+     "name": "low_sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      90
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SplitSigmas"
+   },
+   "widgets_values": [
+    0
+   ],
+   "widgets_values_named": {
+    "step": 0
+   }
+  },
+  {
+   "id": 71,
+   "type": "RandomNoise",
+   "pos": [
+    3606,
+    386
+   ],
+   "size": [
+    260,
+    82
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "noise_seed",
+     "locked": null,
+     "name": "noise_seed",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "noise_seed"
+     },
+     "link": 86
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "NOISE",
+     "locked": null,
+     "name": "NOISE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "NOISE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      87
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    0,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 0,
+    "control_after_generate": "randomize"
+   }
+  },
+  {
+   "id": 72,
+   "type": "CFGGuider",
+   "pos": [
+    3606,
+    522
+   ],
+   "size": [
+    260,
+    98
+   ],
+   "flags": {},
+   "order": 74,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 69
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 70
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 71
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "cfg",
+     "locked": null,
+     "name": "cfg",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 72
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "GUIDER",
+     "locked": null,
+     "name": "GUIDER",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "GUIDER",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      88
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "CFGGuider"
+   },
+   "widgets_values": [
+    8
+   ],
+   "widgets_values_named": {
+    "cfg": 8
+   }
+  },
+  {
+   "id": 73,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    3606,
+    674
+   ],
+   "size": [
+    260,
+    106
+   ],
+   "flags": {},
+   "order": 75,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "noise",
+     "locked": null,
+     "name": "noise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "NOISE",
+     "pos": null,
+     "link": 87
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "guider",
+     "locked": null,
+     "name": "guider",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "GUIDER",
+     "pos": null,
+     "link": 88
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler",
+     "locked": null,
+     "name": "sampler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SAMPLER",
+     "pos": null,
+     "link": 89
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sigmas",
+     "locked": null,
+     "name": "sigmas",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "SIGMAS",
+     "pos": null,
+     "link": 90
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "latent_image",
+     "locked": null,
+     "name": "latent_image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 91
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "output",
+     "locked": null,
+     "name": "output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      92
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "denoised_output",
+     "locked": null,
+     "name": "denoised_output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 74,
+   "type": "VAEDecode",
+   "pos": [
+    3606,
+    834
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 76,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "samples",
+     "locked": null,
+     "name": "samples",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 92
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "link": 93
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      94,
+      95
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 75,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    30
+   ],
+   "size": [
+    1100,
+    230
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": " ",
+   "properties": {},
+   "widgets_values": [
+    "# A1111 img2img \u00b7 Tiled Diffusion port\nWorks like the **img2img tab + Tiled Diffusion + ControlNet** in A1111.\n\n1. Pick your checkpoint, write prompts, drop an image into **img2img input image**.\n2. Set sampler / schedule / steps / CFG / **Denoising strength** with the sliders.\n3. Turn ControlNet units and Tiled Diffusion on/off with the toggles on the right \u2192\n   Depth: use **Unit 0 (Depth Anything 3)** normally; switch to **Unit 0b (Marigold V2)** for maximum accuracy (slower, loads a 20 GB model).\n4. Queue. Results go to `output/A1111port` with A1111-style **PNG Info** (readable in A1111's PNG Info tab).\n"
+   ],
+   "widgets_values_named": {
+    "text": "# A1111 img2img \u00b7 Tiled Diffusion port\nWorks like the **img2img tab + Tiled Diffusion + ControlNet** in A1111.\n\n1. Pick your checkpoint, write prompts, drop an image into **img2img input image**.\n2. Set sampler / schedule / steps / CFG / **Denoising strength** with the sliders.\n3. Turn ControlNet units and Tiled Diffusion on/off with the toggles on the right \u2192\n   Depth: use **Unit 0 (Depth Anything 3)** normally; switch to **Unit 0b (Marigold V2)** for maximum accuracy (slower, loads a 20 GB model).\n4. Queue. Results go to `output/A1111port` with A1111-style **PNG Info** (readable in A1111's PNG Info tab).\n"
+   },
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 76,
+   "type": "Fast Groups Bypasser (rgthree)",
+   "pos": [
+    1130,
+    30
+   ],
+   "size": [
+    520,
+    230
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": null,
+     "locked": null,
+     "name": "OPT_CONNECTION",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Enable / disable  (like the A1111 \"Enable\" checkboxes)",
+   "properties": {
+    "matchColors": "",
+    "matchTitle": "ControlNet|Tiled Diffusion",
+    "showNav": true,
+    "showAllGraphs": true,
+    "sort": "position",
+    "customSortAlphabet": "",
+    "toggleRestriction": "default",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    }
+   }
+  },
+  {
+   "id": 77,
+   "type": "MarkdownNote",
+   "pos": [
+    889.0884765625,
+    878
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": " ",
+   "properties": {},
+   "widgets_values": [
+    "**A1111 \u2192 ComfyUI sampler names**\n\n| A1111 | pick |\n|---|---|\n| DPM++ 2M | dpmpp_2m |\n| DPM++ SDE | **dpmpp_sde_gpu** |\n| DPM++ 2M SDE | **dpmpp_2m_sde_gpu** |\n| DPM++ 3M SDE | **dpmpp_3m_sde_gpu** + discard ON |\n| Euler a | euler_ancestral |\n| DPM2 / DPM2 a | dpm_2 / dpm_2_ancestral + discard ON |\n\nUse the `_gpu` versions: A1111 makes SDE noise on the GPU.\n\n**Schedule type:** Karras \u2192 karras, Exponential \u2192 exponential, Uniform/\"Automatic\" for Euler \u2192 normal. A1111 \"Automatic\" = karras for DPM++ 2M/SDE, exponential for 2M SDE/3M SDE.\n"
+   ],
+   "widgets_values_named": {
+    "text": "**A1111 \u2192 ComfyUI sampler names**\n\n| A1111 | pick |\n|---|---|\n| DPM++ 2M | dpmpp_2m |\n| DPM++ SDE | **dpmpp_sde_gpu** |\n| DPM++ 2M SDE | **dpmpp_2m_sde_gpu** |\n| DPM++ 3M SDE | **dpmpp_3m_sde_gpu** + discard ON |\n| Euler a | euler_ancestral |\n| DPM2 / DPM2 a | dpm_2 / dpm_2_ancestral + discard ON |\n\nUse the `_gpu` versions: A1111 makes SDE noise on the GPU.\n\n**Schedule type:** Karras \u2192 karras, Exponential \u2192 exponential, Uniform/\"Automatic\" for Euler \u2192 normal. A1111 \"Automatic\" = karras for DPM++ 2M/SDE, exponential for 2M SDE/3M SDE.\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 78,
+   "type": "MarkdownNote",
+   "pos": [
+    1731.0884765625,
+    878
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": " ",
+   "properties": {},
+   "widgets_values": [
+    "**Tiled Diffusion**: sizes here are in *pixels*; A1111 showed them in *latent* units.\nA1111 96 / 48 = **768 / 384** here (\u00d78).\n\nUpscaler + Scale Factor work like A1111's \"Upscaler\" / \"Scale Factor\": the image is upscaled with the model, then resized with Lanczos to exactly *input \u00d7 scale* (rounded down to multiple of 8).\n\nTurning this group off keeps the model upscale off, but the image is still resized by Scale Factor (set it to 1 for no resize).\n"
+   ],
+   "widgets_values_named": {
+    "text": "**Tiled Diffusion**: sizes here are in *pixels*; A1111 showed them in *latent* units.\nA1111 96 / 48 = **768 / 384** here (\u00d78).\n\nUpscaler + Scale Factor work like A1111's \"Upscaler\" / \"Scale Factor\": the image is upscaled with the model, then resized with Lanczos to exactly *input \u00d7 scale* (rounded down to multiple of 8).\n\nTurning this group off keeps the model upscale off, but the image is still resized by Scale Factor (set it to 1 for no resize).\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 79,
+   "type": "MarkdownNote",
+   "pos": [
+    2434,
+    386
+   ],
+   "size": [
+    380,
+    260
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": " ",
+   "properties": {},
+   "widgets_values": [
+    "**Why ComfyUI looked different from A1111, and what this fixes**\n\n- **Steps:** A1111 img2img runs only *steps \u00d7 denoise* steps from the full schedule. KSampler runs all steps on a stretched schedule, which looks smoother and less surprising. The SplitSigmas math here does it the A1111 way.\n- **Noise:** A1111 makes its noise on the GPU, ComfyUI on the CPU. smZ Settings (RNG = gpu) + the `_gpu` SDE samplers match it.\n- **Prompt weights:** the smZ encoders use A1111's parser and normalisation. `easynegative` style embedding names work without `embedding:`.\n- **DPM++ 3M SDE / DPM2:** these drop the second-to-last sigma in A1111 (the discard toggle).\n- **Segmentation colours:** ComfyUI's OneFormer node (controlnet_aux) paints classes with a made-up palette, so the seg ControlNet misread them. The EoMT node outputs the real ADE20K colours the seg ControlNet was trained on.\n"
+   ],
+   "widgets_values_named": {
+    "text": "**Why ComfyUI looked different from A1111, and what this fixes**\n\n- **Steps:** A1111 img2img runs only *steps \u00d7 denoise* steps from the full schedule. KSampler runs all steps on a stretched schedule, which looks smoother and less surprising. The SplitSigmas math here does it the A1111 way.\n- **Noise:** A1111 makes its noise on the GPU, ComfyUI on the CPU. smZ Settings (RNG = gpu) + the `_gpu` SDE samplers match it.\n- **Prompt weights:** the smZ encoders use A1111's parser and normalisation. `easynegative` style embedding names work without `embedding:`.\n- **DPM++ 3M SDE / DPM2:** these drop the second-to-last sigma in A1111 (the discard toggle).\n- **Segmentation colours:** ComfyUI's OneFormer node (controlnet_aux) paints classes with a made-up palette, so the seg ControlNet misread them. The EoMT node outputs the real ADE20K colours the seg ControlNet was trained on.\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   54,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   1,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   3,
+   0,
+   55,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   3,
+   0,
+   56,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   4,
+   0,
+   55,
+   1,
+   "STRING"
+  ],
+  [
+   6,
+   5,
+   0,
+   56,
+   1,
+   "STRING"
+  ],
+  [
+   7,
+   6,
+   0,
+   57,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   0,
+   17,
+   1,
+   "IMAGE"
+  ],
+  [
+   9,
+   15,
+   0,
+   17,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   10,
+   57,
+   0,
+   58,
+   0,
+   "INT"
+  ],
+  [
+   11,
+   16,
+   0,
+   58,
+   1,
+   "FLOAT"
+  ],
+  [
+   12,
+   57,
+   1,
+   59,
+   0,
+   "INT"
+  ],
+  [
+   13,
+   16,
+   0,
+   59,
+   1,
+   "FLOAT"
+  ],
+  [
+   14,
+   17,
+   0,
+   60,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   58,
+   0,
+   60,
+   2,
+   "INT"
+  ],
+  [
+   16,
+   59,
+   0,
+   60,
+   3,
+   "INT"
+  ],
+  [
+   17,
+   60,
+   0,
+   61,
+   0,
+   "IMAGE"
+  ],
+  [
+   18,
+   61,
+   0,
+   62,
+   0,
+   "INT"
+  ],
+  [
+   19,
+   61,
+   1,
+   62,
+   1,
+   "INT"
+  ],
+  [
+   20,
+   60,
+   0,
+   63,
+   0,
+   "IMAGE"
+  ],
+  [
+   21,
+   2,
+   0,
+   63,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   18,
+   0,
+   19,
+   0,
+   "DA3_MODEL"
+  ],
+  [
+   23,
+   19,
+   0,
+   20,
+   0,
+   "DA3_GEOMETRY"
+  ],
+  [
+   24,
+   40,
+   0,
+   41,
+   0,
+   "MODEL"
+  ],
+  [
+   25,
+   41,
+   0,
+   42,
+   0,
+   "MODEL"
+  ],
+  [
+   26,
+   42,
+   0,
+   45,
+   0,
+   "MODEL"
+  ],
+  [
+   27,
+   43,
+   0,
+   45,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   28,
+   24,
+   0,
+   49,
+   0,
+   "IMAGE"
+  ],
+  [
+   29,
+   44,
+   0,
+   49,
+   1,
+   "VAE"
+  ],
+  [
+   30,
+   46,
+   0,
+   50,
+   0,
+   "NOISE"
+  ],
+  [
+   31,
+   45,
+   0,
+   50,
+   1,
+   "GUIDER"
+  ],
+  [
+   32,
+   47,
+   0,
+   50,
+   2,
+   "SAMPLER"
+  ],
+  [
+   33,
+   48,
+   0,
+   50,
+   3,
+   "SIGMAS"
+  ],
+  [
+   34,
+   49,
+   0,
+   50,
+   4,
+   "LATENT"
+  ],
+  [
+   35,
+   50,
+   0,
+   51,
+   0,
+   "LATENT"
+  ],
+  [
+   36,
+   44,
+   0,
+   51,
+   1,
+   "VAE"
+  ],
+  [
+   37,
+   51,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   38,
+   25,
+   0,
+   26,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   55,
+   0,
+   22,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   40,
+   56,
+   0,
+   22,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   41,
+   21,
+   0,
+   22,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   42,
+   60,
+   0,
+   19,
+   1,
+   "IMAGE"
+  ],
+  [
+   43,
+   20,
+   0,
+   22,
+   3,
+   "IMAGE"
+  ],
+  [
+   44,
+   20,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   45,
+   22,
+   0,
+   28,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   46,
+   22,
+   1,
+   28,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   47,
+   27,
+   0,
+   28,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   48,
+   60,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   26,
+   1,
+   28,
+   3,
+   "IMAGE"
+  ],
+  [
+   50,
+   26,
+   1,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   28,
+   0,
+   32,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   52,
+   28,
+   1,
+   32,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   53,
+   31,
+   0,
+   32,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   54,
+   60,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   55,
+   30,
+   0,
+   32,
+   3,
+   "IMAGE"
+  ],
+  [
+   56,
+   30,
+   0,
+   33,
+   0,
+   "IMAGE"
+  ],
+  [
+   57,
+   32,
+   0,
+   35,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   58,
+   32,
+   1,
+   35,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   59,
+   34,
+   0,
+   35,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   60,
+   60,
+   0,
+   35,
+   3,
+   "IMAGE"
+  ],
+  [
+   61,
+   35,
+   0,
+   38,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   62,
+   35,
+   1,
+   38,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   63,
+   37,
+   0,
+   38,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   64,
+   60,
+   0,
+   36,
+   0,
+   "IMAGE"
+  ],
+  [
+   65,
+   62,
+   0,
+   36,
+   3,
+   "INT"
+  ],
+  [
+   66,
+   36,
+   0,
+   38,
+   3,
+   "IMAGE"
+  ],
+  [
+   67,
+   36,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   68,
+   54,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   69,
+   14,
+   0,
+   72,
+   0,
+   "MODEL"
+  ],
+  [
+   70,
+   38,
+   0,
+   72,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   71,
+   38,
+   1,
+   72,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   72,
+   11,
+   0,
+   72,
+   3,
+   "FLOAT"
+  ],
+  [
+   73,
+   8,
+   0,
+   65,
+   0,
+   "COMBO"
+  ],
+  [
+   74,
+   54,
+   0,
+   66,
+   0,
+   "MODEL"
+  ],
+  [
+   75,
+   9,
+   0,
+   66,
+   1,
+   "COMBO"
+  ],
+  [
+   76,
+   10,
+   0,
+   64,
+   0,
+   "INT"
+  ],
+  [
+   77,
+   13,
+   0,
+   64,
+   1,
+   "BOOLEAN"
+  ],
+  [
+   78,
+   64,
+   0,
+   66,
+   2,
+   "INT"
+  ],
+  [
+   79,
+   66,
+   0,
+   67,
+   0,
+   "SIGMAS"
+  ],
+  [
+   80,
+   10,
+   0,
+   67,
+   1,
+   "INT"
+  ],
+  [
+   81,
+   67,
+   0,
+   68,
+   0,
+   "SIGMAS"
+  ],
+  [
+   82,
+   10,
+   0,
+   69,
+   0,
+   "INT"
+  ],
+  [
+   83,
+   12,
+   0,
+   69,
+   1,
+   "FLOAT"
+  ],
+  [
+   84,
+   68,
+   0,
+   70,
+   0,
+   "SIGMAS"
+  ],
+  [
+   85,
+   69,
+   0,
+   70,
+   1,
+   "INT"
+  ],
+  [
+   86,
+   7,
+   0,
+   71,
+   0,
+   "INT"
+  ],
+  [
+   87,
+   71,
+   0,
+   73,
+   0,
+   "NOISE"
+  ],
+  [
+   88,
+   72,
+   0,
+   73,
+   1,
+   "GUIDER"
+  ],
+  [
+   89,
+   65,
+   0,
+   73,
+   2,
+   "SAMPLER"
+  ],
+  [
+   90,
+   70,
+   1,
+   73,
+   3,
+   "SIGMAS"
+  ],
+  [
+   91,
+   63,
+   0,
+   73,
+   4,
+   "LATENT"
+  ],
+  [
+   92,
+   73,
+   0,
+   74,
+   0,
+   "LATENT"
+  ],
+  [
+   93,
+   2,
+   0,
+   74,
+   1,
+   "VAE"
+  ],
+  [
+   94,
+   74,
+   0,
+   52,
+   0,
+   "IMAGE"
+  ],
+  [
+   95,
+   74,
+   0,
+   53,
+   0,
+   "IMAGE"
+  ],
+  [
+   96,
+   60,
+   0,
+   53,
+   1,
+   "IMAGE"
+  ],
+  [
+   97,
+   10,
+   0,
+   52,
+   4,
+   "INT"
+  ],
+  [
+   98,
+   11,
+   0,
+   52,
+   5,
+   "FLOAT"
+  ],
+  [
+   99,
+   1,
+   3,
+   52,
+   6,
+   "STRING"
+  ],
+  [
+   100,
+   8,
+   1,
+   52,
+   7,
+   "STRING"
+  ],
+  [
+   101,
+   9,
+   1,
+   52,
+   8,
+   "STRING"
+  ],
+  [
+   102,
+   4,
+   0,
+   52,
+   9,
+   "STRING"
+  ],
+  [
+   103,
+   5,
+   0,
+   52,
+   10,
+   "STRING"
+  ],
+  [
+   104,
+   7,
+   0,
+   52,
+   11,
+   "INT"
+  ],
+  [
+   105,
+   61,
+   0,
+   52,
+   12,
+   "INT"
+  ],
+  [
+   106,
+   61,
+   1,
+   52,
+   13,
+   "INT"
+  ],
+  [
+   107,
+   12,
+   0,
+   52,
+   18,
+   "FLOAT"
+  ]
+ ],
+ "floatingLinks": null,
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 \u00b7 Model",
+   "bounding": [
+    0,
+    300,
+    448,
+    452
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 \u00b7 Prompts",
+   "bounding": [
+    478,
+    300,
+    1312,
+    310
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 \u00b7 img2img",
+   "bounding": [
+    0,
+    792,
+    1293.0884765625,
+    868
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "Tiled Diffusion  (+ upscaler)",
+   "bounding": [
+    1323.0884765625,
+    792,
+    812,
+    560
+   ],
+   "color": "#88A",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "ControlNet Unit 0 \u00b7 Depth (Depth Anything 3)",
+   "bounding": [
+    0,
+    1700,
+    428,
+    1238
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "ControlNet Unit 0b \u00b7 Depth (Marigold V2 \u2014 slow, most detail)",
+   "bounding": [
+    458,
+    1700,
+    428,
+    1274
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "ControlNet Unit 1 \u00b7 Segmentation (EoMT)",
+   "bounding": [
+    916,
+    1700,
+    428,
+    898
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "ControlNet Unit 2 \u00b7 Tile",
+   "bounding": [
+    1374,
+    1700,
+    428,
+    408
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 9,
+   "title": "ControlNet Unit 3 \u00b7 Canny",
+   "bounding": [
+    1832,
+    1700,
+    428,
+    922
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 10,
+   "title": "Output",
+   "bounding": [
+    0,
+    3014,
+    1152,
+    750
+   ],
+   "color": "#a1309b",
+   "flags": {}
+  },
+  {
+   "id": 11,
+   "title": "\u2699 Engine \u2014 wiring that reproduces A1111 (no need to touch)",
+   "bounding": [
+    2410,
+    300,
+    2148,
+    1464
+   ],
+   "color": "#444",
+   "flags": {}
+  }
+ ],
+ "definitions": null,
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.9,
+   "offset": [
+    416,
+    110
+   ]
+  },
+  "reroutes": null
+ },
+ "version": 0.4
+}
